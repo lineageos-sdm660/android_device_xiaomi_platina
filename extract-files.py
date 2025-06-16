@@ -34,6 +34,21 @@ _displayservice_unresolved = (
 )
 
 blob_fixups: blob_fixups_user_type = {
+    (
+        'vendor/lib/hw/audio.primary.sdm660.so',
+        'vendor/lib/liba2dpoffload.so',
+        'vendor/lib/libaudioroute_ext.so',
+        'vendor/lib/libhdmiedid.so',
+        'vendor/lib/libhfp.so',
+        'vendor/lib/libsndmonitor.so',
+        'vendor/lib64/hw/audio.primary.sdm660.so',
+        'vendor/lib64/liba2dpoffload.so',
+        'vendor/lib64/libaudioroute_ext.so',
+        'vendor/lib64/libhdmiedid.so',
+        'vendor/lib64/libhfp.so',
+        'vendor/lib64/libsndmonitor.so',
+    ): blob_fixup()
+        .replace_needed('libaudioroute.so', 'libaudioroute-v34.so'),
     'vendor/lib/hw/camera.sdm660.so': blob_fixup()
         .binary_regex_replace(b'\xc1\x68\xd0\xe9\x0d\x20\xcd\xe9\x03\x20', b'\xc1\x68\xd0\xe9\x12\x20\xcd\xe9\x03\x20')
         .binary_regex_replace(b'\xdb\xf8\x00\x10\x08\x9a\x49\x6b\xc6\xe9\x04\x21', b'\xdb\xf8\x00\x10\x08\x9a\x89\x6c\xc6\xe9\x04\x21')
