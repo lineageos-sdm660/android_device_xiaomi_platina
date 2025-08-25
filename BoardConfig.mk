@@ -29,6 +29,9 @@ BOARD_SUPER_PARTITION_VENDOR_DEVICE_SIZE := 2147483648
 BOARD_SUPER_PARTITION_SIZE := 5368709120
 BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 5364514816 # (BOARD_SUPER_PARTITION_SIZE - 4194304) 4MiB overhead
 
+# LiveDisplay
+$(call soong_config_set_bool,livedisplay_sysfs,enable_ab,false)
+
 # Partitions
 AB_OTA_UPDATER := false
 
